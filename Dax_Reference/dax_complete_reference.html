@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAX Complete Reference — Power BI</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #1a2744;
+    --blue:    #1e3a5f;
+    --accent:  #2563eb;
+    --teal:    #0f766e;
+    --coral:   #c0392b;
+    --gold:    #b45309;
+    --bg:      #f8fafc;
+    --surface: #ffffff;
+    --border:  #e2e8f0;
+    --text:    #1e293b;
+    --muted:   #64748b;
+    --code-bg: #f1f5f9;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 2rem;
+  }
+
+  .page { max-width: 960px; margin: 0 auto; }
+
+  /* header */
+  .header {
+    background: var(--navy);
+    color: white;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: 'DAX';
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 7rem;
+    font-weight: 700;
+    opacity: 0.06;
+    letter-spacing: -4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .header h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .header p  { opacity: 0.65; font-size: 13px; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-top: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* nav pills */
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
+  .nav a {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .nav a:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* section */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: white; flex-shrink: 0;
+  }
+  .section h2 { font-size: 15px; font-weight: 600; }
+  .section-desc { font-size: 13px; color: var(--muted); margin-bottom: 1rem; }
+
+  /* comparison grid */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1rem; }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .card-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; }
+  .card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .card-desc  { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* code */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+  pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 10px 0;
+    line-height: 1.7;
+  }
+  .kw  { color: #7dd3fc; } /* keyword */
+  .fn  { color: #a78bfa; } /* function */
+  .str { color: #86efac; } /* string */
+  .cm  { color: #475569; } /* comment */
+  .num { color: #fca5a5; } /* number */
+
+  /* table */
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 10px 0; }
+  th { text-align: left; padding: 8px 10px; background: var(--bg); color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td code { font-size: 11px; }
+
+  /* tags */
+  .tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 500; margin: 2px; }
+  .tag-blue   { background: #dbeafe; color: #1d4ed8; }
+  .tag-green  { background: #dcfce7; color: #15803d; }
+  .tag-orange { background: #ffedd5; color: #c2410c; }
+  .tag-purple { background: #f3e8ff; color: #7e22ce; }
+  .tag-teal   { background: #ccfbf1; color: #0f766e; }
+  .tag-red    { background: #fee2e2; color: #991b1b; }
+
+  /* highlight box */
+  .highlight {
+    border-left: 3px solid var(--accent);
+    background: #eff6ff;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    margin: 12px 0;
+    color: #1e40af;
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 1rem 0; }
+
+  h3 { font-size: 13px; font-weight: 600; color: var(--text); margin: 1rem 0 6px; }
+
+  .footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>DAX Complete Reference — Power BI</h1>
+    <p>Card Transaction Intelligence Platform &nbsp;·&nbsp; Capital One Senior DA Project</p>
+    <div class="badge">Data Analysis Expressions</div>
+  </div>
+
+  <div class="nav">
+    <a href="#components">Components</a>
+    <a href="#measures">Measures</a>
+    <a href="#calc-col">Calculated Columns</a>
+    <a href="#calc-table">Calculated Tables</a>
+    <a href="#functions">Functions</a>
+    <a href="#calculate">CALCULATE</a>
+    <a href="#iterators">Iterators</a>
+    <a href="#time">Time Intelligence</a>
+    <a href="#vs-sql">DAX vs SQL</a>
+    <a href="#project">Project Examples</a>
+  </div>
+
+  <!-- COMPONENTS OVERVIEW -->
+  <div class="section" id="components">
+    <div class="section-header">
+      <div class="section-num" style="background:#1a2744;">1</div>
+      <h2>DAX Components — Complete Map</h2>
+    </div>
+    <p class="section-desc">DAX is Power BI's formula language. Everything calculation-related in Power BI is DAX.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Component 1</div>
+        <div class="card-title">Measures</div>
+        <div class="card-desc">Dynamic calculations that aggregate data based on current filter context. Recalculate every time a slicer changes.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Component 2</div>
+        <div class="card-title">Calculated Columns</div>
+        <div class="card-desc">New columns added to tables, calculated row by row when data loads. Fixed value per row.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Component 3</div>
+        <div class="card-title">Calculated Tables</div>
+        <div class="card-desc">Entirely new tables generated from existing tables using DAX. Visible in Data panel like any loaded table.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Component 4</div>
+        <div class="card-title">DAX Functions</div>
+        <div class="card-desc">250+ building blocks used inside measures, calculated columns, and calculated tables. Organized into categories.</div>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Component</th><th>When to use</th><th>Key characteristic</th><th>SQL equivalent</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Measure</strong></td><td>KPIs, rates, totals that change with filters</td><td>No fixed value — recalculates on every filter change</td><td>Aggregated SELECT with GROUP BY</td></tr>
+        <tr><td><strong>Calculated Column</strong></td><td>Labels, categories, sort keys missing from source</td><td>Fixed value per row — stored in table</td><td>Derived column in SELECT</td></tr>
+        <tr><td><strong>Calculated Table</strong></td><td>Summary tables, date tables, helper tables</td><td>Whole new table — recalculated on refresh</td><td>CTE or subquery materialised</td></tr>
+        <tr><td><strong>Functions</strong></td><td>Building blocks for all three above</td><td>250+ functions across 8 categories</td><td>SQL functions + window functions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MEASURES -->
+  <div class="section" id="measures">
+    <div class="section-header">
+      <div class="section-num" style="background:#1e3a5f;">2</div>
+      <h2>Measures</h2>
+    </div>
+    <div class="highlight">A measure has no value until it's placed in a visual. Its value depends entirely on the filter context — what slicers are selected, what visual it's in, what page it's on.</div>
+    <h3>Basic measures from this project:</h3>
+    <pre><span class="cm">-- Total transactions</span>
+<span class="fn">Total_Transactions</span> = <span class="fn">COUNT</span>(FACT_TRANSACTIONS[TRANSACTIONID])
+
+<span class="cm">-- Total volume</span>
+<span class="fn">Total_Volume</span> = <span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT])
+
+<span class="cm">-- Average transaction amount</span>
+<span class="fn">Avg_Transaction</span> = <span class="fn">AVERAGE</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT])
+
+<span class="cm">-- Anomaly rate %</span>
+<span class="fn">Anomaly_Rate</span> = 
+<span class="fn">DIVIDE</span>(
+    <span class="fn">SUM</span>(FACT_TRANSACTIONS[FLAG_ANY_ANOMALY]),
+    <span class="fn">COUNT</span>(FACT_TRANSACTIONS[TRANSACTIONID])
+) * <span class="num">100</span></pre>
+  </div>
+
+  <!-- CALCULATED COLUMNS -->
+  <div class="section" id="calc-col">
+    <div class="section-header">
+      <div class="section-num" style="background:#0f766e;">3</div>
+      <h2>Calculated Columns</h2>
+    </div>
+    <div class="highlight">Unlike measures, calculated columns are evaluated row by row at data load time. They don't respond to slicers — they're fixed attributes.</div>
+    <h3>Examples from this project:</h3>
+    <pre><span class="cm">-- Year-Month label for X axis (e.g. "Jan-2022")</span>
+<span class="fn">Year_Month_Label</span> = <span class="fn">FORMAT</span>(DIM_DATE[FULL_DATE], <span class="str">"MMM-YYYY"</span>)
+
+<span class="cm">-- Numeric sort key so months sort chronologically</span>
+<span class="fn">Year_Month_Sort</span> = 
+<span class="fn">YEAR</span>(DIM_DATE[FULL_DATE]) * <span class="num">100</span> + <span class="fn">MONTH</span>(DIM_DATE[FULL_DATE])
+
+<span class="cm">-- Income tier label</span>
+<span class="fn">Income_Label</span> = 
+<span class="fn">SWITCH</span>(
+    DIM_CUSTOMER[CUSTOMEROCCUPATION],
+    <span class="str">"Doctor"</span>,   <span class="str">"High"</span>,
+    <span class="str">"Engineer"</span>, <span class="str">"High"</span>,
+    <span class="str">"Student"</span>,  <span class="str">"Low"</span>,
+    <span class="str">"Medium"</span>
+)</pre>
+  </div>
+
+  <!-- CALCULATED TABLES -->
+  <div class="section" id="calc-table">
+    <div class="section-header">
+      <div class="section-num" style="background:#7e22ce;">4</div>
+      <h2>Calculated Tables</h2>
+    </div>
+    <p class="section-desc">Use when you need a new summary table derived from existing data — without loading new data from the source.</p>
+    <pre><span class="cm">-- Occupation summary table</span>
+<span class="fn">Occupation_Summary</span> = 
+<span class="fn">SUMMARIZE</span>(
+    FACT_TRANSACTIONS,
+    DIM_CUSTOMER[CUSTOMEROCCUPATION],
+    <span class="str">"Total Volume"</span>,       <span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]),
+    <span class="str">"Total Transactions"</span>, <span class="fn">COUNT</span>(FACT_TRANSACTIONS[TRANSACTIONID]),
+    <span class="str">"Anomaly Rate"</span>,       <span class="fn">DIVIDE</span>(<span class="fn">SUM</span>(FACT_TRANSACTIONS[FLAG_ANY_ANOMALY]), <span class="fn">COUNT</span>(FACT_TRANSACTIONS[TRANSACTIONID]))
+)</pre>
+  </div>
+
+  <!-- FUNCTION CATEGORIES -->
+  <div class="section" id="functions">
+    <div class="section-header">
+      <div class="section-num" style="background:#c2410c;">5</div>
+      <h2>DAX Function Categories</h2>
+    </div>
+    <table>
+      <thead><tr><th>Category</th><th>Key Functions</th><th>SQL Equivalent</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tag tag-blue">Aggregation</span></td>
+          <td><code>SUM()</code> <code>COUNT()</code> <code>AVERAGE()</code> <code>MIN()</code> <code>MAX()</code> <code>DISTINCTCOUNT()</code></td>
+          <td>SUM, COUNT, AVG, MIN, MAX</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-purple">Filter Context</span></td>
+          <td><code>CALCULATE()</code> <code>FILTER()</code> <code>ALL()</code> <code>ALLEXCEPT()</code> <code>KEEPFILTERS()</code></td>
+          <td>WHERE clause (but more powerful)</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-teal">Time Intelligence</span></td>
+          <td><code>TOTALYTD()</code> <code>SAMEPERIODLASTYEAR()</code> <code>DATEADD()</code> <code>DATESYTD()</code></td>
+          <td>Complex window functions</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-orange">Iterator (X)</span></td>
+          <td><code>SUMX()</code> <code>AVERAGEX()</code> <code>COUNTX()</code> <code>MAXX()</code> <code>RANKX()</code></td>
+          <td>No direct equivalent</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Table</span></td>
+          <td><code>SUMMARIZE()</code> <code>ADDCOLUMNS()</code> <code>SELECTCOLUMNS()</code> <code>CROSSJOIN()</code></td>
+          <td>CTEs and subqueries</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Logical</span></td>
+          <td><code>IF()</code> <code>SWITCH()</code> <code>AND()</code> <code>OR()</code> <code>IFERROR()</code></td>
+          <td>CASE WHEN</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">Text</span></td>
+          <td><code>FORMAT()</code> <code>CONCATENATE()</code> <code>LEFT()</code> <code>RIGHT()</code> <code>LEN()</code></td>
+          <td>String functions</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-purple">Math</span></td>
+          <td><code>DIVIDE()</code> <code>ROUND()</code> <code>ABS()</code> <code>POWER()</code></td>
+          <td>Math functions</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CALCULATE -->
+  <div class="section" id="calculate">
+    <div class="section-header">
+      <div class="section-num" style="background:#1d4ed8;">6</div>
+      <h2>CALCULATE() — The Most Important DAX Function</h2>
+    </div>
+    <div class="highlight">CALCULATE() evaluates an expression in a modified filter context. It's what makes DAX fundamentally more powerful than SQL aggregations.</div>
+    <h3>Syntax:</h3>
+    <pre><span class="fn">CALCULATE</span>(<span class="kw">expression</span>, <span class="kw">filter1</span>, <span class="kw">filter2</span>, ...)</pre>
+    <h3>Examples:</h3>
+    <pre><span class="cm">-- Volume for Online channel only (ignores slicer)</span>
+<span class="fn">Online_Volume</span> = 
+<span class="fn">CALCULATE</span>(
+    <span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]),
+    FACT_TRANSACTIONS[CHANNEL] = <span class="str">"Online"</span>
+)
+
+<span class="cm">-- Percentage of total (ALL removes all filters on that table)</span>
+<span class="fn">Pct_of_Total</span> = 
+<span class="fn">DIVIDE</span>(
+    <span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]),
+    <span class="fn">CALCULATE</span>(<span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]), <span class="fn">ALL</span>(FACT_TRANSACTIONS))
+) * <span class="num">100</span>
+
+<span class="cm">-- High risk customers only</span>
+<span class="fn">High_Risk_Volume</span> = 
+<span class="fn">CALCULATE</span>(
+    <span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]),
+    DIM_CUSTOMER[INCOME_TIER] = <span class="str">"High"</span>
+)</pre>
+  </div>
+
+  <!-- ITERATORS -->
+  <div class="section" id="iterators">
+    <div class="section-header">
+      <div class="section-num" style="background:#0f766e;">7</div>
+      <h2>Iterator Functions (X Functions)</h2>
+    </div>
+    <div class="highlight">Iterator functions loop through a table row by row, evaluate an expression for each row, then aggregate the results. No direct SQL equivalent.</div>
+    <pre><span class="cm">-- SUMX: multiply two columns per row, then sum all results</span>
+<span class="fn">Weighted_Amount</span> = 
+<span class="fn">SUMX</span>(
+    FACT_TRANSACTIONS,
+    FACT_TRANSACTIONS[TRANSACTIONAMOUNT] * FACT_TRANSACTIONS[LOGINATTEMPTS]
+)
+
+<span class="cm">-- AVERAGEX: average of a per-row calculation</span>
+<span class="fn">Avg_Risk_Score</span> = 
+<span class="fn">AVERAGEX</span>(
+    FACT_TRANSACTIONS,
+    FACT_TRANSACTIONS[FLAG_ANY_ANOMALY] * FACT_TRANSACTIONS[TRANSACTIONAMOUNT]
+)
+
+<span class="cm">-- RANKX: rank merchants by total volume</span>
+<span class="fn">Merchant_Rank</span> = 
+<span class="fn">RANKX</span>(
+    <span class="fn">ALL</span>(DIM_MERCHANT),
+    <span class="fn">CALCULATE</span>(<span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT])),
+    ,
+    <span class="fn">DESC</span>
+)</pre>
+  </div>
+
+  <!-- TIME INTELLIGENCE -->
+  <div class="section" id="time">
+    <div class="section-header">
+      <div class="section-num" style="background:#b45309;">8</div>
+      <h2>Time Intelligence Functions</h2>
+    </div>
+    <div class="highlight">Requires a proper date table (DIM_DATE) connected to the fact table. These functions are why building DIM_DATE was important.</div>
+    <pre><span class="cm">-- Year to date volume</span>
+<span class="fn">YTD_Volume</span> = 
+<span class="fn">TOTALYTD</span>(<span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]), DIM_DATE[FULL_DATE])
+
+<span class="cm">-- Same period last year</span>
+<span class="fn">LY_Volume</span> = 
+<span class="fn">CALCULATE</span>(
+    <span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]),
+    <span class="fn">SAMEPERIODLASTYEAR</span>(DIM_DATE[FULL_DATE])
+)
+
+<span class="cm">-- Month over month change</span>
+<span class="fn">MoM_Change</span> = 
+<span class="kw">VAR</span> CurrentMonth = <span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT])
+<span class="kw">VAR</span> LastMonth = 
+    <span class="fn">CALCULATE</span>(
+        <span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]),
+        <span class="fn">DATEADD</span>(DIM_DATE[FULL_DATE], -<span class="num">1</span>, MONTH)
+    )
+<span class="kw">RETURN</span> CurrentMonth - LastMonth
+
+<span class="cm">-- MoM % change</span>
+<span class="fn">MoM_Pct</span> = 
+<span class="fn">DIVIDE</span>([MoM_Change], [LY_Volume]) * <span class="num">100</span></pre>
+  </div>
+
+  <!-- DAX vs SQL -->
+  <div class="section" id="vs-sql">
+    <div class="section-header">
+      <div class="section-num" style="background:#1a2744;">9</div>
+      <h2>DAX vs SQL — Side by Side</h2>
+    </div>
+    <table>
+      <thead><tr><th>Concept</th><th>SQL</th><th>DAX</th></tr></thead>
+      <tbody>
+        <tr><td>Filter rows</td><td><code>WHERE channel = 'Online'</code></td><td><code>CALCULATE(..., channel = "Online")</code></td></tr>
+        <tr><td>Aggregate</td><td><code>GROUP BY + SUM/COUNT</code></td><td>Measures with <code>SUM()</code> / <code>COUNT()</code></td></tr>
+        <tr><td>Running total</td><td><code>SUM() OVER (ORDER BY month ROWS BETWEEN...)</code></td><td><code>TOTALYTD()</code> or <code>CALCULATE() + DATEADD()</code></td></tr>
+        <tr><td>New column</td><td>Derived column in SELECT</td><td>Calculated Column</td></tr>
+        <tr><td>Conditional</td><td><code>CASE WHEN ... THEN ... END</code></td><td><code>IF()</code> or <code>SWITCH()</code></td></tr>
+        <tr><td>% of total</td><td><code>SUM(x) / SUM(SUM(x)) OVER()</code></td><td><code>DIVIDE(measure, CALCULATE(measure, ALL(table)))</code></td></tr>
+        <tr><td>Rank</td><td><code>RANK() OVER (ORDER BY ...)</code></td><td><code>RANKX(ALL(table), measure)</code></td></tr>
+        <tr><td>Subquery / CTE</td><td><code>WITH cte AS (...) SELECT FROM cte</code></td><td><code>SUMMARIZE()</code> or Calculated Table</td></tr>
+        <tr><td>Safe division</td><td><code>NULLIF(denominator, 0)</code></td><td><code>DIVIDE(numerator, denominator)</code></td></tr>
+        <tr><td>Remove filter</td><td>No direct equivalent</td><td><code>ALL(table)</code> inside CALCULATE</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PROJECT EXAMPLES -->
+  <div class="section" id="project">
+    <div class="section-header">
+      <div class="section-num" style="background:#0f766e;">10</div>
+      <h2>Project Measures — Card Transaction Intelligence Platform</h2>
+    </div>
+    <p class="section-desc">All DAX measures used across the three dashboard pages of this project.</p>
+
+    <h3>Page 1 — Executive Summary</h3>
+    <pre><span class="fn">Total_Transactions</span>  = <span class="fn">COUNT</span>(FACT_TRANSACTIONS[TRANSACTIONID])
+<span class="fn">Total_Volume</span>        = <span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT])
+<span class="fn">Avg_Transaction</span>     = <span class="fn">AVERAGE</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT])
+<span class="fn">Anomaly_Rate</span>        = <span class="fn">DIVIDE</span>(<span class="fn">SUM</span>(FACT_TRANSACTIONS[FLAG_ANY_ANOMALY]), <span class="fn">COUNT</span>(FACT_TRANSACTIONS[TRANSACTIONID])) * <span class="num">100</span></pre>
+
+    <h3>Page 2 — Customer Intelligence</h3>
+    <pre><span class="fn">Volume_by_Occupation</span> = 
+<span class="fn">CALCULATE</span>(<span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]), <span class="fn">ALLEXCEPT</span>(DIM_CUSTOMER, DIM_CUSTOMER[CUSTOMEROCCUPATION]))
+
+<span class="fn">Pct_of_Total_Volume</span> = 
+<span class="fn">DIVIDE</span>(
+    <span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]),
+    <span class="fn">CALCULATE</span>(<span class="fn">SUM</span>(FACT_TRANSACTIONS[TRANSACTIONAMOUNT]), <span class="fn">ALL</span>(FACT_TRANSACTIONS))
+) * <span class="num">100</span></pre>
+
+    <h3>Page 3 — Risk & Quality Signals</h3>
+    <pre><span class="fn">Flag_Rate_High_Login</span> = 
+<span class="fn">DIVIDE</span>(<span class="fn">SUM</span>(FACT_TRANSACTIONS[FLAG_HIGHLOGINATTEMPTS]), <span class="fn">COUNT</span>(FACT_TRANSACTIONS[TRANSACTIONID])) * <span class="num">100</span>
+
+<span class="fn">Flag_Rate_Velocity</span> = 
+<span class="fn">DIVIDE</span>(<span class="fn">SUM</span>(FACT_TRANSACTIONS[FLAG_HIGHVELOCITY]), <span class="fn">COUNT</span>(FACT_TRANSACTIONS[TRANSACTIONID])) * <span class="num">100</span>
+
+<span class="fn">Flag_Rate_Large_Txn</span> = 
+<span class="fn">DIVIDE</span>(<span class="fn">SUM</span>(FACT_TRANSACTIONS[FLAG_LARGETRANSACTION]), <span class="fn">COUNT</span>(FACT_TRANSACTIONS[TRANSACTIONID])) * <span class="num">100</span></pre>
+  </div>
+
+  <div class="footer">
+    Card Transaction Intelligence Platform &nbsp;·&nbsp; DAX Reference v1.0 &nbsp;·&nbsp; Kankshita Siddhabathuni
+  </div>
+
+</div>
+</body>
+</html>

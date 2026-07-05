@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Validation Report — Card Transaction Intelligence Platform</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; padding: 2rem; background: #f9fafb; color: #111827; font-size: 14px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header { background: #1e3a5f; color: white; padding: 2rem; border-radius: 8px; margin-bottom: 2rem; }
+  .header h1 { margin: 0 0 0.25rem; font-size: 22px; font-weight: 500; }
+  .header p  { margin: 0; opacity: 0.75; font-size: 13px; }
+  .scorecard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 2rem; }
+  .score-card { background: white; border: 0.5px solid #e5e7eb; border-radius: 8px; padding: 1rem 1.25rem; }
+  .score-label { font-size: 11px; color: #6b7280; margin: 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .score-value { font-size: 24px; font-weight: 500; margin: 0; }
+  .section { background: white; border: 0.5px solid #e5e7eb; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .section h2 { margin: 0 0 1rem; font-size: 15px; font-weight: 500; color: #1e3a5f; border-bottom: 0.5px solid #e5e7eb; padding-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 8px 10px; background: #f3f4f6; color: #374151; font-weight: 500; border-bottom: 0.5px solid #e5e7eb; }
+  td { padding: 8px 10px; border-bottom: 0.5px solid #f3f4f6; color: #374151; }
+  tr:last-child td { border-bottom: none; }
+  .meta { font-size: 12px; color: #9ca3af; margin-top: 2rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>Data Validation Report — Card Transaction Intelligence Platform</h1>
+    <p>Generated: June 29, 2026 at 13:59 &nbsp;|&nbsp; Raw: 2,512 rows &nbsp;|&nbsp; Augmented: 500,000 rows</p>
+  </div>
+
+  <div class="scorecard">
+    <div class="score-card">
+      <p class="score-label">Overall score</p>
+      <p class="score-value" style="color:#065f46;background:#d1fae5;display:inline-block;padding:2px 12px;border-radius:6px;">87.5%</p>
+    </div>
+    <div class="score-card">
+      <p class="score-label">Total checks</p>
+      <p class="score-value">16</p>
+    </div>
+    <div class="score-card">
+      <p class="score-label">Passed</p>
+      <p class="score-value" style="color:#065f46;">14</p>
+    </div>
+    <div class="score-card">
+      <p class="score-label">Needs review</p>
+      <p class="score-value" style="color:#991b1b;">2</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Module 1 — Basic Quality Checks</h2>
+    <table>
+      <thead><tr><th>Metric</th><th>Raw</th><th>Augmented</th></tr></thead>
+      <tbody>
+        <tr><td>Row count</td><td>2,512</td><td>500,000</td></tr>
+        <tr><td>Column count</td><td>16</td><td>21</td></tr>
+        <tr><td>Total nulls</td><td>0</td><td>0</td></tr>
+        <tr><td>Duplicate rows</td><td>0 (0.0%)</td><td>0 (0.0%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Module 2 — Numeric Distribution Validation (Kolmogorov-Smirnov Test)</h2>
+    <p style="font-size:12px;color:#6b7280;margin:0 0 1rem;">KS test p-value &gt; 0.05 = distributions are statistically similar. Mean delta % shows how much the average shifted after augmentation.</p>
+    <table>
+      <thead><tr><th>Column</th><th>Raw Mean</th><th>Aug Mean</th><th>Raw Std</th><th>Aug Std</th><th>Raw Median</th><th>Aug Median</th><th>Mean Δ%</th><th>KS p-value</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>TransactionAmount</td>
+          <td>297.59</td><td>297.61</td>
+          <td>291.95</td><td>294.12</td>
+          <td>211.14</td><td>209.37</td>
+          <td>0.0%</td>
+          <td>0.6123</td>
+          <td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>AccountBalance</td>
+          <td>5114.30</td><td>5115.41</td>
+          <td>3900.94</td><td>3919.30</td>
+          <td>4735.51</td><td>4737.56</td>
+          <td>0.0%</td>
+          <td>0.7948</td>
+          <td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>CustomerAge</td>
+          <td>44.67</td><td>44.67</td>
+          <td>17.79</td><td>17.79</td>
+          <td>45.00</td><td>45.00</td>
+          <td>0.0%</td>
+          <td>0.9024</td>
+          <td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>TransactionDuration</td>
+          <td>119.64</td><td>175.96</td>
+          <td>69.96</td><td>159.71</td>
+          <td>112.50</td><td>108.00</td>
+          <td>47.1%</td>
+          <td>0.0000</td>
+          <td><span style="background:#fee2e2;color:#991b1b;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">REVIEW</span></td>
+        </tr>
+        <tr>
+          <td>LoginAttempts</td>
+          <td>1.12</td><td>1.27</td>
+          <td>0.60</td><td>0.64</td>
+          <td>1.00</td><td>1.00</td>
+          <td>13.3%</td>
+          <td>0.0000</td>
+          <td><span style="background:#fee2e2;color:#991b1b;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">REVIEW</span></td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Module 3 — Categorical Distribution Validation</h2>
+    <p style="font-size:12px;color:#6b7280;margin:0 0 1rem;">Category share drift &gt; 5.0% flagged for review. Augmentation should preserve original category proportions.</p>
+    
+        <h3 style="margin:1.5rem 0 0.5rem;font-size:14px;font-weight:500;color:#374151;">TransactionType — max drift 0% <span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></h3>
+        <table><thead><tr><th>Category</th><th>Raw %</th><th>Aug %</th><th>Drift</th><th>Status</th></tr></thead><tbody><tr><td>Credit</td><td>22.6%</td><td>22.6%</td><td>0.0%</td><td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td></tr><tr><td>Debit</td><td>77.4%</td><td>77.4%</td><td>0.0%</td><td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td></tr></tbody></table>
+        <h3 style="margin:1.5rem 0 0.5rem;font-size:14px;font-weight:500;color:#374151;">Channel — max drift 0% <span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></h3>
+        <table><thead><tr><th>Category</th><th>Raw %</th><th>Aug %</th><th>Drift</th><th>Status</th></tr></thead><tbody><tr><td>ATM</td><td>33.2%</td><td>33.2%</td><td>0.0%</td><td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td></tr><tr><td>Branch</td><td>34.5%</td><td>34.5%</td><td>0.0%</td><td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td></tr><tr><td>Online</td><td>32.3%</td><td>32.3%</td><td>0.0%</td><td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td></tr></tbody></table>
+        <h3 style="margin:1.5rem 0 0.5rem;font-size:14px;font-weight:500;color:#374151;">CustomerOccupation — max drift 0.01% <span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></h3>
+        <table><thead><tr><th>Category</th><th>Raw %</th><th>Aug %</th><th>Drift</th><th>Status</th></tr></thead><tbody><tr><td>Doctor</td><td>25.1%</td><td>25.1%</td><td>0.0%</td><td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td></tr><tr><td>Engineer</td><td>24.9%</td><td>24.9%</td><td>0.0%</td><td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td></tr><tr><td>Retired</td><td>23.9%</td><td>23.8%</td><td>0.0%</td><td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td></tr><tr><td>Student</td><td>26.1%</td><td>26.2%</td><td>0.0%</td><td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td></tr></tbody></table>
+  </div>
+
+  <div class="section">
+    <h2>Module 4 — Business Rule Validation</h2>
+    <table>
+      <thead><tr><th>Rule</th><th>Raw Fail %</th><th>Aug Fail %</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>TransactionAmount must be positive</td>
+          <td>0.0%</td>
+          <td>0.0%</td>
+          <td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>AccountBalance must be non-negative</td>
+          <td>0.0%</td>
+          <td>0.0%</td>
+          <td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>CustomerAge must be between 18 and 100</td>
+          <td>0.0%</td>
+          <td>0.0%</td>
+          <td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>LoginAttempts must be between 1 and 10</td>
+          <td>0.0%</td>
+          <td>0.0%</td>
+          <td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>TransactionDuration must be positive</td>
+          <td>0.0%</td>
+          <td>0.0%</td>
+          <td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>Channel must be valid</td>
+          <td>0.0%</td>
+          <td>0.0%</td>
+          <td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>TransactionType must be Credit or Debit</td>
+          <td>0.0%</td>
+          <td>0.0%</td>
+          <td><span style="background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:500;">PASS</span></td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Module 5 — Temporal Coverage</h2>
+    <p style="font-size:12px;color:#6b7280;">Raw dataset date range reflects original source. Augmented dataset spreads transactions across 2022–2023 to simulate production-scale temporal coverage.</p>
+    <table>
+      <thead><tr><th>Dataset</th><th>Date range</th><th>Unique months</th></tr></thead>
+      <tbody>
+        <tr><td>Raw</td><td>13 months tracked</td><td>13</td></tr>
+        <tr><td>Augmented</td><td>24 months tracked</td><td>24</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="meta">Card Transaction Intelligence Platform &nbsp;|&nbsp; Data Validation Framework v1.0 &nbsp;|&nbsp; Reusable across projects — update CONFIG section at top of data_validator.py</p>
+</div>
+</body>
+</html>
